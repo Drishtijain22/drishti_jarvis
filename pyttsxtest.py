@@ -6,16 +6,22 @@ import os
 import musicLibrary
 
 def speak(text):
-    tts = gTTS(text=text, lang='en')
     filename = "voice.mp3"
 
-    tts.save(filename)
-    playsound(filename)
 
     try:
-        os.remove(filename)
-    except:
-        pass
+        tts = gTTS(text=text, lang='en')
+        tts.save(filename)
+        playsound(filename)
+    except Exception as e:
+        print("voice output error: ",e)
+
+    finally:
+        if os.path.exists(filename):
+            try:
+                os.remove(filename)
+            except OSError:
+                pass
 
 def processCommand(c):
     command = c.lower().strip()
@@ -53,7 +59,7 @@ def processCommand(c):
     else:
         speak("Sorry, I don't know how to do that yet.")
     
-    
+    return True
 
 
 if __name__ == "__main__":
@@ -67,7 +73,8 @@ if __name__ == "__main__":
         try:
             with sr.Microphone() as source:
                 print("Listening for wake word...")
-                audio = r.listen(source, timeout=5)
+                r.adjust_for_ambient_noise(source, duration=0.5)
+                audio = r.listen(source, timeout=5,phrase_time_limit=5)
 
             word = r.recognize_google(audio)
 
@@ -79,7 +86,7 @@ if __name__ == "__main__":
 
                 with sr.Microphone() as source:
                     print("Jarvis active...")
-                    audio = r.listen(source)
+                    audio = r.listen(source,timeout=5,phrase_time_limit=7)
 
                 command = r.recognize_google(audio)
 
