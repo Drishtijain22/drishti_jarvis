@@ -9,7 +9,7 @@ I built it using speech recognition and text-to-speech libraries. It listens for
 - Listens for the wake word "Drishti".
 - Responds using voice.
 - Opens websites like Google, YouTube, Facebook and Instagram.
-- Plays songs through their YouTube links.
+- Opens/Plays songs through their saved YouTube links.
 - Responds when it doesn't recognise a command or find a song.
 - Stops running when I say "Exit" or "Quit".
 
@@ -20,6 +20,20 @@ I built it using speech recognition and text-to-speech libraries. It listens for
 - gTTS – to convert text into speech.
 - Playsound – to play the voice response.
 - Webbrowser – to open websites and music links.
+## How It Works
+
+The assistant follows a simple sequence when handling voice commands:
+
+1. **Microphone Input:** Captures audio through the microphone.
+2. **Wake Word Detection:** Waits until it recognises the word "Drishti".
+3. **Speech Recognition:** Converts the spoken command into text using Google Speech Recognition.
+4. **Command Processing:** Checks the recognised text and identifies what action to perform.
+5. **Action Execution:** Opens the requested website or looks up a song in the music library.
+6. **Voice Response:** Uses gTTS to generate a spoken response and Playsound to play it.
+
+**Basic workflow:**
+
+`Microphone → Wake Word Detection → Speech Recognition → Command Processing → Action Execution → Voice Response`
 
 ## Project Files
 
